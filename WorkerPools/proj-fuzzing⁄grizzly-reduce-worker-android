@@ -15,18 +15,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-central1-a/diskTypes/local-ssd"
+              "diskType": "zones/us-central1-a/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -36,28 +30,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-central1-a/machineTypes/n2-standard-4",
+        "machineType": "zones/us-central1-a/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-dbffabb774cbf923d4bd",
+          "launchConfigId": "lc-474f20e229409c2f8dc2",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -79,18 +80,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-central1-b/diskTypes/local-ssd"
+              "diskType": "zones/us-central1-b/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -100,28 +95,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-central1-b/machineTypes/n2-standard-4",
+        "machineType": "zones/us-central1-b/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-1d5c21b94dd178377ab9",
+          "launchConfigId": "lc-17fdb1e1fde045e26b8c",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -143,18 +145,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-central1-c/diskTypes/local-ssd"
+              "diskType": "zones/us-central1-c/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -164,28 +160,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-central1-c/machineTypes/n2-standard-4",
+        "machineType": "zones/us-central1-c/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-4a2286c51b76f951398b",
+          "launchConfigId": "lc-a849475a0b0dd6dc5fdf",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -207,18 +210,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-central1-f/diskTypes/local-ssd"
+              "diskType": "zones/us-central1-f/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -228,28 +225,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-central1-f/machineTypes/n2-standard-4",
+        "machineType": "zones/us-central1-f/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-e63d4346d9dd1072492a",
+          "launchConfigId": "lc-b063725406114f3c4ef1",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -271,18 +275,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-west1-a/diskTypes/local-ssd"
+              "diskType": "zones/us-west1-a/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -292,28 +290,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-west1-a/machineTypes/n2-standard-4",
+        "machineType": "zones/us-west1-a/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-a9be0fd7c70283a77119",
+          "launchConfigId": "lc-e4a5b8018f4a17035dc4",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -335,18 +340,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-west1-b/diskTypes/local-ssd"
+              "diskType": "zones/us-west1-b/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -356,28 +355,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-west1-b/machineTypes/n2-standard-4",
+        "machineType": "zones/us-west1-b/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-272b4c53940bfc44ce8e",
+          "launchConfigId": "lc-f343366b416b816c3f11",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -399,18 +405,12 @@
           {
             "boot": true,
             "type": "PERSISTENT",
-            "autoDelete": true,
-            "initializeParams": {
-              "diskSizeGb": 60,
-              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-ecb0a94df2544c8b8850"
-            }
-          },
-          {
-            "type": "SCRATCH",
             "interface": "NVME",
             "autoDelete": true,
             "initializeParams": {
-              "diskType": "zones/us-west1-c/diskTypes/local-ssd"
+              "diskType": "zones/us-west1-c/diskTypes/hyperdisk-balanced",
+              "diskSizeGb": 60,
+              "sourceImage": "projects/taskcluster-imaging/global/images/generic-worker-ubuntu-24-04-50c610c348724dbd96f7"
             }
           }
         ],
@@ -420,28 +420,35 @@
           "provisioningModel": "SPOT",
           "instanceTerminationAction": "DELETE"
         },
-        "machineType": "zones/us-west1-c/machineTypes/n2-standard-4",
+        "machineType": "zones/us-west1-c/machineTypes/c4-standard-4",
         "workerConfig": {
           "genericWorker": {
             "config": {
+              "d2gConfig": {
+                "enableD2G": true
+              },
               "wstAudience": "firefoxcitc",
               "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
               "sentryProject": "generic-worker",
-              "disableReboots": false,
-              "cleanUpTaskDirs": true,
               "idleTimeoutSecs": 300,
+              "enableInteractive": true,
               "livelogExecutable": "/usr/local/bin/livelog",
               "numberOfTasksToRun": 0,
-              "taskclusterProxyPort": 80,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/cbc9e96584a0c3fd38ecd1a1881fef2c9ad96a94/scripts/linux/tceng/generic-worker-ubuntu-24-04.sh"
+                }
+              },
+              "disableNativePayloads": true,
               "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "/etc/taskcluster/secrets/gw_cot_private_key",
+              "ed25519SigningKeyLocation": "/etc/generic-worker/ed25519_key",
               "taskclusterProxyExecutable": "/usr/local/bin/taskcluster-proxy",
               "shutdownMachineOnInternalError": true
             }
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-c8a1eac3aef78f2cf346",
+          "launchConfigId": "lc-04127875b6cb8918879b",
           "capacityPerInstance": 1
         },
         "networkInterfaces": [
@@ -463,7 +470,7 @@
   "currentCapacity": 0,
   "description": "*DO NOT EDIT* - This resource is configured automatically by [ci-admin](https://github.com/mozilla-releng/fxci-config).\n\nFuzzing grizzly reduce worker pool (Android, nested virt)",
   "emailOnError": true,
-  "lastModified": "2026-10-30T19:06:25.132Z",
+  "lastModified": "2026-11-13T09:29:55.537Z",
   "owner": "truber@mozilla.com",
   "providerId": "fxci-level1-gcp",
   "requestedCapacity": 0,

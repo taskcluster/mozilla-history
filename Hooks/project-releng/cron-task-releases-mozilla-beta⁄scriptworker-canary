@@ -1,0 +1,77 @@
+{
+  "hookGroupId": "project-releng",
+  "hookId": "cron-task-releases-mozilla-beta/scriptworker-canary",
+  "metadata": {
+    "description": "*DO NOT EDIT* - This resource is configured automatically by [ci-admin](https://github.com/mozilla-releng/fxci-config).\n\nFIXME",
+    "emailOnError": true,
+    "name": "project-releng/cron-task-releases-mozilla-beta/scriptworker-canary",
+    "owner": "release+tc-hooks@mozilla.com"
+  },
+  "schedule": [],
+  "task": {
+    "tags": {},
+    "extra": {},
+    "routes": [
+      "notify.email.ciduty+failedcron@mozilla.com.on-failed",
+      "notify.email.ciduty+exceptioncron@mozilla.com.on-exception",
+      "notify.email.sheriffs+failedcron@mozilla.org.on-failed",
+      "notify.email.sheriffs+exceptioncron@mozilla.org.on-exception"
+    ],
+    "scopes": [
+      "assume:hook-id:project-releng/cron-task-releases-mozilla-beta/scriptworker-canary"
+    ],
+    "expires": {
+      "$fromNow": "7 days"
+    },
+    "payload": {
+      "env": {
+        "HOOK_PAYLOAD": {
+          "$json": {
+            "$eval": "payload"
+          }
+        }
+      },
+      "image": "mozillareleases/build-decision:094e93690466705316aea0af6888f4c20d485930@sha256:a0276af5e10a5d35a78f30a5836e3a58d0b34caa18cb9d0004a080c03743de79",
+      "command": [
+        "cron",
+        "--repo-url",
+        "https://hg.mozilla.org/releases/mozilla-beta",
+        "--project",
+        "mozilla-beta",
+        "--level",
+        "3",
+        "--repository-type",
+        "hg",
+        "--branch",
+        "default",
+        "--trust-domain",
+        "gecko",
+        "--force-run=scriptworker-canary"
+      ],
+      "features": {
+        "chainOfTrust": true,
+        "taskclusterProxy": true
+      },
+      "maxRunTime": 600
+    },
+    "retries": 5,
+    "deadline": {
+      "$fromNow": "1 hour"
+    },
+    "metadata": {
+      "name": "Cron task for https://hg.mozilla.org/releases/mozilla-beta",
+      "owner": "mozilla-taskcluster-maintenance@mozilla.com",
+      "source": "https://firefox-ci-tc.services.mozilla.com/hooks/#project-releng/cron-task-releases-mozilla-beta/scriptworker-canary",
+      "description": "See https://firefox-ci-tc.services.mozilla.com/hooks/#project-releng/cron-task-releases-mozilla-beta/scriptworker-canary"
+    },
+    "priority": "lowest",
+    "workerType": "build-decision",
+    "schedulerId": "gecko-level-3",
+    "provisionerId": "infra"
+  },
+  "triggerSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": true
+  }
+}

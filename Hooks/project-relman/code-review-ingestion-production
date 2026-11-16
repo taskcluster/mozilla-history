@@ -1,0 +1,108 @@
+{
+  "bindings": [
+    {
+      "exchange": "exchange/taskcluster-queue/v1/task-group-resolved",
+      "routingKeyPattern": "#.gecko-level-3.#"
+    }
+  ],
+  "hookGroupId": "project-relman",
+  "hookId": "code-review-ingestion-production",
+  "metadata": {
+    "description": "*DO NOT EDIT* - This resource is configured automatically by [ci-admin](https://github.com/mozilla-releng/fxci-config).\n\nAutomatically create code review ingestion tasks",
+    "emailOnError": true,
+    "name": "Code review ingestion hook (production)",
+    "owner": "release-mgmt-analysis@mozilla.com"
+  },
+  "schedule": [],
+  "task": {
+    "tags": {},
+    "extra": {},
+    "routes": [
+      "index.project.relman.production.code-review.latest"
+    ],
+    "scopes": [
+      "secrets:get:project/relman/code-review/runtime-production",
+      "index:insert-task:project.relman.production.code-review.*",
+      "notify:email:*",
+      "docker-worker:cache:code-review-production-checkout"
+    ],
+    "created": {
+      "$fromNow": "0 seconds"
+    },
+    "expires": {
+      "$fromNow": "1 month"
+    },
+    "payload": {
+      "env": {
+        "$merge": [
+          {
+            "$if": "firedBy == 'triggerHook'",
+            "else": {},
+            "then": {
+              "$eval": "payload"
+            }
+          },
+          {
+            "$if": "firedBy == 'pulseMessage'",
+            "else": {},
+            "then": {
+              "GENERIC_TASK_GROUP_ID": {
+                "$eval": "payload.taskGroupId"
+              }
+            }
+          }
+        ]
+      },
+      "cache": {
+        "code-review-production-checkout": "/checkouts"
+      },
+      "image": {
+        "path": "public/code-review-bot.tar.zst",
+        "type": "indexed-image",
+        "namespace": "code-analysis.v2.code-review.branch.production"
+      },
+      "command": [
+        "code-review-bot",
+        "--taskcluster-secret",
+        "project/relman/code-review/runtime-production",
+        "--mercurial-repository",
+        "/checkouts"
+      ],
+      "features": {
+        "taskclusterProxy": true
+      },
+      "artifacts": {
+        "public/results": {
+          "path": "/tmp/results",
+          "type": "directory"
+        }
+      },
+      "maxRunTime": 7200,
+      "capabilities": {}
+    },
+    "retries": 3,
+    "deadline": {
+      "$fromNow": "2 hours"
+    },
+    "metadata": {
+      "name": "Code review ingestion (production)",
+      "owner": "release-mgmt-analysis@mozilla.com",
+      "source": "https://github.com/mozilla/code-review",
+      "description": "Ingest issues detected on autoland and mozilla-central"
+    },
+    "priority": "lowest",
+    "workerType": "ingestion",
+    "schedulerId": "relman",
+    "provisionerId": "code-review"
+  },
+  "triggerSchema": {
+    "type": "object",
+    "properties": {
+      "taskGroupId": {
+        "type": "string",
+        "description": "Taskcluster Task Group ID to ingest (should be a gecko-level-3 Task Group)"
+      }
+    },
+    "additionalProperties": true
+  }
+}
