@@ -51,18 +51,19 @@
       "source": "https://github.com/MozillaSecurity/fuzzing-tc-config",
       "description": "Apply potential modifications on the taskcluster instance"
     },
-    "workerType": "decision",
+    "workerType": "ci-decision",
     "schedulerId": "fuzzing",
     "provisionerId": "proj-fuzzing"
   },
   "triggerSchema": {
     "type": "object",
+    "required": [
+      "branch"
+    ],
     "properties": {
       "branch": {
-        "type": "string",
-        "default": "main"
+        "const": "main"
       }
-    },
-    "additionalProperties": true
+    }
   }
 }

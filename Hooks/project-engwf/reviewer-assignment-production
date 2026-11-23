@@ -35,9 +35,21 @@
     "extra": {},
     "routes": [
       "index.project.engwf.production.reviewer-assignment.latest",
-      "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.latest",
-      "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.pull-request.${payload.body.number}",
-      "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.revision.${payload.body.pull_request.head.sha}"
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.production.reviewer-assignment.phabricator.${payload.callsign}.latest",
+        "then": "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.latest"
+      },
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.production.reviewer-assignment.phabricator.${payload.callsign}.revision.D${payload.revision_id}",
+        "then": "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.pull-request.${payload.body.number}"
+      },
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.production.reviewer-assignment.phabricator.${payload.callsign}.diff.${payload.diff_id}",
+        "then": "index.project.engwf.production.reviewer-assignment.${payload.organization}.${payload.repository}.commit.${payload.body.pull_request.head.sha}"
+      }
     ],
     "scopes": [
       "secrets:get:project/engwf/reviewer-assignment/runtime-production",
@@ -52,24 +64,20 @@
     "payload": {
       "env": {
         "PR_URL": {
-          "$eval": "payload.body.pull_request.html_url"
-        },
-        "DIFF_URL": {
-          "$eval": "payload.body.pull_request.diff_url"
-        },
-        "ORG_NAME": {
-          "$eval": "payload.organization"
-        },
-        "REPO_URL": {
-          "$eval": "payload.body.repository.html_url"
-        },
-        "REPO_NAME": {
-          "$eval": "payload.repository"
+          "$if": "payload[\"body\"]",
+          "else": "",
+          "then": {
+            "$eval": "payload.body.pull_request.html_url"
+          }
         },
         "TC_SECRET_ID": "project/engwf/reviewer-assignment/runtime-production",
         "SENTRY_ENVIRONMENT": "production",
-        "TARGET_BRANCH_NAME": {
-          "$eval": "payload.body.pull_request.base.ref"
+        "PHABRICATOR_REVISION_PHID": {
+          "$if": "payload[\"revision_phid\"]",
+          "else": "",
+          "then": {
+            "$eval": "payload.revision_phid"
+          }
         }
       },
       "image": {
@@ -100,91 +108,88 @@
   },
   "triggerSchema": {
     "type": "object",
-    "required": [
-      "body",
-      "organization",
-      "repository"
-    ],
-    "properties": {
-      "body": {
+    "oneOf": [
+      {
         "type": "object",
         "required": [
-          "action",
-          "number",
-          "pull_request",
+          "body",
+          "organization",
           "repository"
         ],
         "properties": {
-          "number": {
-            "type": "integer"
-          },
-          "repository": {
+          "body": {
             "type": "object",
             "required": [
-              "html_url"
+              "number",
+              "pull_request"
             ],
             "properties": {
-              "html_url": {
-                "type": "string"
-              }
-            },
-            "additionalProperties": true
-          },
-          "pull_request": {
-            "type": "object",
-            "required": [
-              "base",
-              "diff_url",
-              "head",
-              "html_url"
-            ],
-            "properties": {
-              "base": {
-                "type": "object",
-                "required": [
-                  "ref"
-                ],
-                "properties": {
-                  "ref": {
-                    "type": "string",
-                    "description": "Target branch to merge this PR in"
-                  }
-                },
-                "additionalProperties": true
+              "number": {
+                "type": "integer"
               },
-              "head": {
+              "pull_request": {
                 "type": "object",
                 "required": [
-                  "sha"
+                  "head",
+                  "html_url"
                 ],
                 "properties": {
-                  "sha": {
+                  "head": {
+                    "type": "object",
+                    "required": [
+                      "sha"
+                    ],
+                    "properties": {
+                      "sha": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true
+                  },
+                  "html_url": {
                     "type": "string"
                   }
                 },
+                "description": "Pull request metadata",
                 "additionalProperties": true
-              },
-              "diff_url": {
-                "type": "string"
-              },
-              "html_url": {
-                "type": "string"
               }
             },
-            "description": "Pull request metadata",
+            "description": "The raw body of github event (for version 1)\n",
             "additionalProperties": true
+          },
+          "repository": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
           }
         },
-        "description": "The raw body of github event (for version 1)\n",
         "additionalProperties": true
       },
-      "repository": {
-        "type": "string"
-      },
-      "organization": {
-        "type": "string"
+      {
+        "type": "object",
+        "required": [
+          "callsign",
+          "diff_id",
+          "revision_id",
+          "revision_phid"
+        ],
+        "properties": {
+          "diff_id": {
+            "type": "integer"
+          },
+          "callsign": {
+            "type": "string"
+          },
+          "revision_id": {
+            "type": "integer"
+          },
+          "revision_phid": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
       }
-    },
-    "additionalProperties": true
+    ]
   }
 }
