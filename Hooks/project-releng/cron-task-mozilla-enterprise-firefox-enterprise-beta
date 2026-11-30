@@ -1,0 +1,72 @@
+{
+  "hookGroupId": "project-releng",
+  "hookId": "cron-task-mozilla-enterprise-firefox-enterprise-beta",
+  "metadata": {
+    "description": "*DO NOT EDIT* - This resource is configured automatically by [ci-admin](https://github.com/mozilla-releng/fxci-config).\n\nCron task for repository https://github.com/mozilla/enterprise-firefox.\n\nThis hook is fired every 15 minutes, creating a task that consults .cron.yml in\nthe corresponding repository.\n",
+    "emailOnError": true,
+    "name": "project-releng/cron-task-mozilla-enterprise-firefox-enterprise-beta",
+    "owner": "release+tc-hooks@mozilla.com"
+  },
+  "schedule": [
+    "0 0,15,30,45 * * * *"
+  ],
+  "task": {
+    "tags": {},
+    "extra": {},
+    "routes": [
+      "notify.email.release+failedcron@mozilla.com.on-failed",
+      "notify.email.release+exceptioncron@mozilla.com.on-exception"
+    ],
+    "scopes": [
+      "assume:hook-id:project-releng/cron-task-mozilla-enterprise-firefox-enterprise-beta"
+    ],
+    "expires": {
+      "$fromNow": "7 days"
+    },
+    "payload": {
+      "env": {},
+      "image": "mozillareleases/build-decision:094e93690466705316aea0af6888f4c20d485930@sha256:a0276af5e10a5d35a78f30a5836e3a58d0b34caa18cb9d0004a080c03743de79",
+      "command": [
+        "cron",
+        "--repo-url",
+        "https://github.com/mozilla/enterprise-firefox",
+        "--project",
+        "enterprise-firefox",
+        "--level",
+        "3",
+        "--repository-type",
+        "git",
+        "--branch",
+        "enterprise-beta",
+        "--trust-domain",
+        "enterprise",
+        "--github-token-secret",
+        "project/releng/mobile/github-cron-token"
+      ],
+      "features": {
+        "chainOfTrust": true,
+        "taskclusterProxy": true
+      },
+      "maxRunTime": 600
+    },
+    "retries": 5,
+    "deadline": {
+      "$fromNow": "1 hour"
+    },
+    "metadata": {
+      "name": "Cron task for https://github.com/mozilla/enterprise-firefox",
+      "owner": "mozilla-taskcluster-maintenance@mozilla.com",
+      "source": "https://firefox-ci-tc.services.mozilla.com/hooks/#project-releng/cron-task-mozilla-enterprise-firefox-enterprise-beta",
+      "description": "See https://firefox-ci-tc.services.mozilla.com/hooks/#project-releng/cron-task-mozilla-enterprise-firefox-enterprise-beta"
+    },
+    "priority": "lowest",
+    "workerType": "build-decision",
+    "schedulerId": "enterprise-level-3",
+    "provisionerId": "infra"
+  },
+  "triggerSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

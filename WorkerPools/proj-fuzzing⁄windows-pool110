@@ -9,9 +9,9 @@
     "minCapacity": 0,
     "launchConfigs": [
       {
-        "location": "eastus2",
+        "location": "westus2",
         "priority": "spot",
-        "subnetId": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-east-us-2-proj-fuzzing/providers/Microsoft.Network/virtualNetworks/vn-east-us-2-proj-fuzzing/subnets/sn-east-us-2-proj-fuzzing",
+        "subnetId": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-west-us-2-proj-fuzzing/providers/Microsoft.Network/virtualNetworks/vn-west-us-2-proj-fuzzing/subnets/sn-west-us-2-proj-fuzzing",
         "osProfile": {
           "windowsConfiguration": {
             "timeZone": "UTC",
@@ -29,7 +29,7 @@
               "numberOfTasksToRun": 0,
               "workerTypeMetadata": {
                 "machine-setup": {
-                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/922ff6fb145892d0df7225ee2e00256bb0972817/scripts/windows/tceng/generic-worker-win2022.ps1"
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/6d1971adcebe8e72c7d74007c12ce36330cb5ffb/scripts/windows/tceng/generic-worker-win2022.ps1"
                 }
               },
               "disableOOMProtection": true,
@@ -41,7 +41,7 @@
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-66de1a888153719c0b36",
+          "launchConfigId": "lc-20f549e71365f32aafd4",
           "capacityPerInstance": 1
         },
         "billingProfile": {
@@ -54,7 +54,7 @@
             "createOption": "FromImage"
           },
           "imageReference": {
-            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-2b8dd740a531442abdf2-eastus2"
+            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-cc1448af14874db8b292-westus2"
           }
         },
         "hardwareProfile": {
@@ -82,7 +82,7 @@
               "numberOfTasksToRun": 0,
               "workerTypeMetadata": {
                 "machine-setup": {
-                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/922ff6fb145892d0df7225ee2e00256bb0972817/scripts/windows/tceng/generic-worker-win2022.ps1"
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/6d1971adcebe8e72c7d74007c12ce36330cb5ffb/scripts/windows/tceng/generic-worker-win2022.ps1"
                 }
               },
               "disableOOMProtection": true,
@@ -94,7 +94,7 @@
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-b8bfd88c9d367c859a77",
+          "launchConfigId": "lc-8311807988bb0e75805d",
           "capacityPerInstance": 1
         },
         "billingProfile": {
@@ -107,7 +107,60 @@
             "createOption": "FromImage"
           },
           "imageReference": {
-            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-fa80c3153ad948449e1f-southcentralus"
+            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-444130459e7942ad9501-southcentralus"
+          }
+        },
+        "hardwareProfile": {
+          "vmSize": "Standard_NV12ads_A10_v5"
+        }
+      },
+      {
+        "location": "eastus2",
+        "priority": "spot",
+        "subnetId": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-east-us-2-proj-fuzzing/providers/Microsoft.Network/virtualNetworks/vn-east-us-2-proj-fuzzing/subnets/sn-east-us-2-proj-fuzzing",
+        "osProfile": {
+          "windowsConfiguration": {
+            "timeZone": "UTC",
+            "enableAutomaticUpdates": false
+          }
+        },
+        "workerConfig": {
+          "genericWorker": {
+            "config": {
+              "wstAudience": "firefoxcitc",
+              "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
+              "maxTaskRunTime": 259200,
+              "idleTimeoutSecs": 900,
+              "livelogExecutable": "C:\\generic-worker\\livelog.exe",
+              "numberOfTasksToRun": 0,
+              "workerTypeMetadata": {
+                "machine-setup": {
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/6d1971adcebe8e72c7d74007c12ce36330cb5ffb/scripts/windows/tceng/generic-worker-win2022.ps1"
+                }
+              },
+              "disableOOMProtection": true,
+              "shutdownMachineOnIdle": true,
+              "ed25519SigningKeyLocation": "C:\\generic-worker\\generic-worker-ed25519-signing-key.key",
+              "taskclusterProxyExecutable": "C:\\generic-worker\\taskcluster-proxy.exe",
+              "shutdownMachineOnInternalError": true
+            }
+          }
+        },
+        "workerManager": {
+          "launchConfigId": "lc-f91fe47de3f62b094bc7",
+          "capacityPerInstance": 1
+        },
+        "billingProfile": {
+          "maxPrice": -1
+        },
+        "evictionPolicy": "Delete",
+        "storageProfile": {
+          "osDisk": {
+            "diskSizeGB": 128,
+            "createOption": "FromImage"
+          },
+          "imageReference": {
+            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-6f8be5b5edb1489f9bfb-eastus2"
           }
         },
         "hardwareProfile": {
@@ -135,7 +188,7 @@
               "numberOfTasksToRun": 0,
               "workerTypeMetadata": {
                 "machine-setup": {
-                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/922ff6fb145892d0df7225ee2e00256bb0972817/scripts/windows/tceng/generic-worker-win2022.ps1"
+                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/6d1971adcebe8e72c7d74007c12ce36330cb5ffb/scripts/windows/tceng/generic-worker-win2022.ps1"
                 }
               },
               "disableOOMProtection": true,
@@ -147,7 +200,7 @@
           }
         },
         "workerManager": {
-          "launchConfigId": "lc-ea0480cf4f2020b7edf6",
+          "launchConfigId": "lc-fe5a449ea052f3fd1879",
           "capacityPerInstance": 1
         },
         "billingProfile": {
@@ -160,60 +213,7 @@
             "createOption": "FromImage"
           },
           "imageReference": {
-            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-2813394cf3eb4c5f930b-eastus"
-          }
-        },
-        "hardwareProfile": {
-          "vmSize": "Standard_NV12ads_A10_v5"
-        }
-      },
-      {
-        "location": "westus2",
-        "priority": "spot",
-        "subnetId": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-west-us-2-proj-fuzzing/providers/Microsoft.Network/virtualNetworks/vn-west-us-2-proj-fuzzing/subnets/sn-west-us-2-proj-fuzzing",
-        "osProfile": {
-          "windowsConfiguration": {
-            "timeZone": "UTC",
-            "enableAutomaticUpdates": false
-          }
-        },
-        "workerConfig": {
-          "genericWorker": {
-            "config": {
-              "wstAudience": "firefoxcitc",
-              "wstServerURL": "https://firefoxci-websocktunnel.services.mozilla.com/",
-              "maxTaskRunTime": 259200,
-              "idleTimeoutSecs": 900,
-              "livelogExecutable": "C:\\generic-worker\\livelog.exe",
-              "numberOfTasksToRun": 0,
-              "workerTypeMetadata": {
-                "machine-setup": {
-                  "script": "https://raw.githubusercontent.com/mozilla-platform-ops/worker-images/922ff6fb145892d0df7225ee2e00256bb0972817/scripts/windows/tceng/generic-worker-win2022.ps1"
-                }
-              },
-              "disableOOMProtection": true,
-              "shutdownMachineOnIdle": true,
-              "ed25519SigningKeyLocation": "C:\\generic-worker\\generic-worker-ed25519-signing-key.key",
-              "taskclusterProxyExecutable": "C:\\generic-worker\\taskcluster-proxy.exe",
-              "shutdownMachineOnInternalError": true
-            }
-          }
-        },
-        "workerManager": {
-          "launchConfigId": "lc-f1a7f74cfcfa03b609dd",
-          "capacityPerInstance": 1
-        },
-        "billingProfile": {
-          "maxPrice": -1
-        },
-        "evictionPolicy": "Delete",
-        "storageProfile": {
-          "osDisk": {
-            "diskSizeGB": 128,
-            "createOption": "FromImage"
-          },
-          "imageReference": {
-            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-f3593460db194a978c62-westus2"
+            "id": "/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-8392055e0b1042ebb8fb-eastus"
           }
         },
         "hardwareProfile": {
@@ -226,7 +226,7 @@
   "currentCapacity": 0,
   "description": "*DO NOT EDIT* - This resource is configured automatically.\n\nFuzzing resources generated by https://github.com/MozillaSecurity/orion/tree/main/services/fuzzing-decision",
   "emailOnError": true,
-  "lastModified": "2026-11-22T23:59:01.929Z",
+  "lastModified": "2026-11-27T16:21:36.711Z",
   "owner": "truber@mozilla.com",
   "providerId": "azure2",
   "requestedCapacity": 0,
