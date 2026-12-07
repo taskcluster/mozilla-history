@@ -7,7 +7,7 @@ This report shows the latest detailed inventory of Firefox CI worker pools along
 - **Summary values** are counts of worker pools, not individual workers or tasks.
 
 
-Probe run started: **2026-11-30 07:31 UTC** ([Taskcluster task group](https://firefox-ci-tc.services.mozilla.com/tasks/groups/YCcofZLjQtWb2UQXQOKE0w)) · Results collected: **2026-11-30 09:03 UTC** · Report generated: **2026-11-30 09:03 UTC** ([967de2369](https://github.com/taskcluster/mozilla-history/commit/967de2369adb2212ca727056e78ea73a1461f22e))
+Probe run started: **2026-12-07 07:30 UTC** ([Taskcluster task group](https://firefox-ci-tc.services.mozilla.com/tasks/groups/dHMbZNI7RFahHWE3xOo67w)) · Results collected: **2026-12-07 09:02 UTC** · Report generated: **2026-12-07 09:02 UTC** ([8ec21f1cf](https://github.com/taskcluster/mozilla-history/commit/8ec21f1cf7496cbe76f9b6d236cd2257fb8c66d0))
 
 
 
@@ -16,7 +16,7 @@ Probe run started: **2026-11-30 07:31 UTC** ([Taskcluster task group](https://fi
 These pools use generic-worker to execute tasks. Recent versions also support docker-worker payloads and Docker container execution through d2g. [Documentation](https://docs.taskcluster.net/docs/reference/workers/generic-worker) · [Source](https://github.com/taskcluster/taskcluster/tree/main/workers/generic-worker).
 
 
-Total generic-worker pools: `539`
+Total generic-worker pools: `538`
 
 ### Worker pools by version
 
@@ -24,13 +24,13 @@ _Source: version information parsed from the log artifact produced when each wor
 
 | Version | Worker pools |
 | :--- | ---: |
-| 117.1.0 | 145 |
-| 116.0.0 | 329 |
-| 115.0.1 | 2 |
-| 113.1.3 | 5 |
-| 100.5.0 | 1 |
+| 118.0.0 | 5 |
+| 117.1.0 | 144 |
+| 116.0.0 | 327 |
+| 113.1.3 | 4 |
 | 96.2.3 | 6 |
-| 91.0.2 | 3 |
+| 91.0.2 | 1 |
+| 88.0.2 | 3 |
 | 87.0.0 | 1 |
 | 84.1.2 | 7 |
 | 67.1.0 | 1 |
@@ -62,7 +62,7 @@ _Source: image references in each pool's live Worker Manager launch configuratio
 | <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/galleries/win2025_64_24h2_core/images/win2025_64_24h2_core/versions/2026.11.17">Azure gallery win2025_64_24h2_core@2026.11.17</abbr> | 2 |
 | <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/galleries/win2025_64_24h2_core_alpha/images/win2025_64_24h2_core_alpha/versions/1.0.0">Azure gallery win2025_64_24h2_core_alpha@1.0.0</abbr> | 1 |
 | <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-064827e90287410790ea-centralus&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-b6bda530392f41adbe6e-eastus">Azure image imageset-064827e90287410790ea-centralus, Azure image imageset-b6bda530392f41adbe6e-eastus</abbr> | 1 |
-| <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-086f76407b32448bbb79-eastus&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-344c933e109f456fa511-centralus">Azure image imageset-086f76407b32448bbb79-eastus, Azure image imageset-344c933e109f456fa511-centralus</abbr> | 19 |
+| <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-086f76407b32448bbb79-eastus&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-344c933e109f456fa511-centralus">Azure image imageset-086f76407b32448bbb79-eastus, Azure image imageset-344c933e109f456fa511-centralus</abbr> | 18 |
 | <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-0e3517a3326d4dccb9c8-eastus">Azure image imageset-0e3517a3326d4dccb9c8-eastus</abbr> | 1 |
 | <abbr title="/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-444130459e7942ad9501-southcentralus&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-6f8be5b5edb1489f9bfb-eastus2&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-8392055e0b1042ebb8fb-eastus&#10;/subscriptions/108d46d5-fe9b-4850-9a7d-8c914aa6c1f0/resourceGroups/rg-packer-worker-images/providers/Microsoft.Compute/images/imageset-cc1448af14874db8b292-westus2">Azure image imageset-444130459e7942ad9501-southcentralus, Azure image imageset-6f8be5b5edb1489f9bfb-eastus2, Azure image imageset-8392055e0b1042ebb8fb-eastus, Azure image imageset-cc1448af14874db8b292-westus2</abbr> | 4 |
 | Image not determined | 1 |
@@ -411,7 +411,6 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 | [**proj-fuzzing/ci**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/ci?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | linux | amd64 | 1.27.4 | 0–20 | 0–20 | 1 |
 | [**proj-fuzzing/ci-arm64**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/ci-arm64?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | linux | arm64 | 1.27.4 | 0–10 | 0–10 | 1 |
 | [**proj-fuzzing/ci-decision**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/ci-decision?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | linux | amd64 | 1.27.4 | 1–20 | 1–20 | 1 |
-| [**proj-fuzzing/ci-windows**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/ci-windows?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | windows | amd64 | 1.27.4 | 0–10 | 0–10 | 1 |
 | [**proj-fuzzing/grizzly-reduce-worker-android**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/grizzly-reduce-worker-android?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | linux | amd64 | 1.27.4 | 0–10 | 0–10 | 1 |
 | [**proj-fuzzing/grizzly-reduce-worker-windows**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/grizzly-reduce-worker-windows?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | windows | amd64 | 1.27.4 | 0–10 | 0–10 | 1 |
 | [**proj-fuzzing/grizzly-reduce-worker-windows-ngpu**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/grizzly-reduce-worker-windows-ngpu?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 117.1.0 | multiuser | 0c7c8924f3 | windows | amd64 | 1.27.4 | 0–10 | 0–10 | 1 |
@@ -562,17 +561,18 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 | [**releng-hardware/gecko-3-b-osx-1015**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-3-b-osx-1015?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | multiuser | 943a6f2b0d | darwin | amd64 | 1.22.0 | — | — | — |
 | [**releng-hardware/gecko-3-b-osx-arm64**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-3-b-osx-arm64?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | multiuser | 943a6f2b0d | darwin | arm64 | 1.22.0 | — | — | — |
 | [**releng-hardware/gecko-t-linux-netperf-1804**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-netperf-1804?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 65.1.0 | insecure | 1a085daa37 | linux | amd64 | 1.22.3 | — | — | — |
+| [**releng-hardware/gecko-t-linux-netperf-2404**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-netperf-2404?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 88.0.2 | insecure | fcaf4a25fc | linux | amd64 | 1.24.5 | — | — | — |
 | [**releng-hardware/gecko-t-linux-talos-1804**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-talos-1804?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 61.0.0 | simple | 3bd4419b4b | linux | amd64 | 1.22.1 | — | — | — |
-| [**releng-hardware/gecko-t-linux-talos-2404**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-talos-2404?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 115.0.1 | insecure | 1560765fda | linux | amd64 | 1.27.3 | — | — | — |
-| [**releng-hardware/gecko-t-linux-talos-2404-wayland**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-talos-2404-wayland?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 115.0.1 | insecure | 1560765fda | linux | amd64 | 1.27.3 | — | — | — |
+| [**releng-hardware/gecko-t-linux-talos-2404**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-talos-2404?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 88.0.2 | insecure | fcaf4a25fc | linux | amd64 | 1.24.5 | — | — | — |
+| [**releng-hardware/gecko-t-linux-talos-2404-wayland**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-talos-2404-wayland?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 88.0.2 | insecure | fcaf4a25fc | linux | amd64 | 1.24.5 | — | — | — |
 | [**releng-hardware/gecko-t-osx-1015-r8**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1015-r8?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | simple | 943a6f2b0d | darwin | amd64 | 1.22.0 | — | — | — |
 | [**releng-hardware/gecko-t-osx-1015-r8-staging**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1015-r8-staging?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 67.1.0 | insecure | 0e62d3bf79 | darwin | amd64 | 1.22.4 | — | — | — |
-| [**releng-hardware/gecko-t-osx-1400-r8**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1400-r8?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 116.0.0 | multiuser | 6eefed4737 | darwin | amd64 | 1.27.4 | — | — | — |
-| [**releng-hardware/gecko-t-osx-1400-r8-staging**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1400-r8-staging?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 116.0.0 | multiuser | 6eefed4737 | darwin | amd64 | 1.27.4 | — | — | — |
+| [**releng-hardware/gecko-t-osx-1400-r8**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1400-r8?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 118.0.0 | multiuser | dabda29f7b | darwin | amd64 | 1.27.4 | — | — | — |
+| [**releng-hardware/gecko-t-osx-1400-r8-staging**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1400-r8-staging?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 118.0.0 | multiuser | dabda29f7b | darwin | amd64 | 1.27.4 | — | — | — |
 | [**releng-hardware/gecko-t-osx-1500-m-vms**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1500-m-vms?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 91.0.2 | multiuser | 06628b3721 | darwin | arm64 | 1.25.3 | — | — | — |
-| [**releng-hardware/gecko-t-osx-1500-m4**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1500-m4?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 91.0.2 | multiuser | 06628b3721 | darwin | arm64 | 1.25.3 | — | — | — |
-| [**releng-hardware/gecko-t-osx-1500-m4-staging**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1500-m4-staging?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 100.5.0 | multiuser | f5fc37cc8f | darwin | arm64 | 1.26.4 | — | — | — |
-| [**releng-hardware/gecko-t-osx-2700-m4**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-2700-m4?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 91.0.2 | multiuser | 06628b3721 | darwin | arm64 | 1.25.3 | — | — | — |
+| [**releng-hardware/gecko-t-osx-1500-m4**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1500-m4?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 118.0.0 | multiuser | dabda29f7b | darwin | arm64 | 1.27.4 | — | — | — |
+| [**releng-hardware/gecko-t-osx-1500-m4-staging**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-1500-m4-staging?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 118.0.0 | multiuser | dabda29f7b | darwin | arm64 | 1.27.4 | — | — | — |
+| [**releng-hardware/gecko-t-osx-2700-m4**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-osx-2700-m4?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 118.0.0 | multiuser | dabda29f7b | darwin | arm64 | 1.27.4 | — | — | — |
 | [**releng-hardware/gecko-t-win7-32-hw**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-win7-32-hw?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 45.0.0 | multiuser | 988e8100b3 | windows | 386 | 1.19.3 | — | — | — |
 | [**releng-hardware/mozillavpn-b-1-osx**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/mozillavpn-b-1-osx?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | multiuser | 943a6f2b0d | darwin | amd64 | 1.22.0 | — | — | — |
 | [**releng-hardware/mozillavpn-b-3-osx**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/mozillavpn-b-3-osx?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | multiuser | 943a6f2b0d | darwin | amd64 | 1.22.0 | — | — | — |
@@ -580,7 +580,6 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 | [**releng-hardware/nss-3-b-osx-1015**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/nss-3-b-osx-1015?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 60.3.4 | multiuser | 943a6f2b0d | darwin | amd64 | 1.22.0 | — | — | — |
 | [**releng-hardware/win11-64-24h2-hw**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 113.1.3 | multiuser | 03d177cc5e | windows | amd64 | 1.27.2 | — | — | — |
 | [**releng-hardware/win11-64-24h2-hw-alpha**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw-alpha?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 113.1.3 | multiuser | 03d177cc5e | windows | amd64 | 1.27.2 | — | — | — |
-| [**releng-hardware/win11-64-24h2-hw-perf-debug**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw-perf-debug?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 113.1.3 | multiuser | 03d177cc5e | windows | amd64 | 1.27.2 | — | — | — |
 | [**releng-hardware/win11-64-24h2-hw-ref**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw-ref?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 113.1.3 | multiuser | 03d177cc5e | windows | amd64 | 1.27.2 | — | — | — |
 | [**releng-hardware/win11-64-24h2-hw-ref-alpha**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw-ref-alpha?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 113.1.3 | multiuser | 03d177cc5e | windows | amd64 | 1.27.2 | — | — | — |
 | [**releng-t/linux-docker**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-t/worker-types/linux-docker?sortBy=Last%20Active&sortDirection=desc) | generic-worker | 116.0.0 | multiuser | 6eefed4737 | linux | amd64 | 1.27.4 | 0–10 | 0–10 | 1 |
@@ -658,7 +657,7 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 ## Script Worker
 
 
-Total scriptworker pools: `32`
+Total scriptworker pools: `33`
 
 
 
@@ -669,14 +668,13 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 
 | Worker Pool | Implementation | Version | Configured Workers | Configured Capacity | Slots per Worker |
 | --- | --- | --- | ---: | ---: | ---: |
-| [**scriptworker-k8s/app-services-3-beetmover**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/app-services-3-beetmover?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
-| [**scriptworker-k8s/app-services-3-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/app-services-3-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/comm-3-balrog**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-balrog?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/comm-3-beetmover**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-beetmover?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
+| [**scriptworker-k8s/comm-3-bouncer**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-bouncer?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/comm-3-lando**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-lando?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
+| [**scriptworker-k8s/comm-3-shipit**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-shipit?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/comm-3-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-3-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/comm-t-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/comm-t-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
-| [**scriptworker-k8s/enterprise-3-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/enterprise-3-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/enterprise-t-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/enterprise-t-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/gecko-3-balrog**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/gecko-3-balrog?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/gecko-3-beetmover**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/gecko-3-beetmover?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
@@ -689,6 +687,8 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 | [**scriptworker-k8s/mobile-3-bitrise**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/mobile-3-bitrise?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/mobile-3-pushapk**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/mobile-3-pushapk?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/mobile-3-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/mobile-3-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
+| [**scriptworker-k8s/mobile-t-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/mobile-t-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
+| [**scriptworker-k8s/mozillavpn-3-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/mozillavpn-3-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/translations-1-beetmover**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/translations-1-beetmover?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-k8s/xpi-t-signing**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-k8s/worker-types/xpi-t-signing?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
 | [**scriptworker-prov-v1/adhoc-signing-mac14m2**](https://firefox-ci-tc.services.mozilla.com/provisioners/scriptworker-prov-v1/worker-types/adhoc-signing-mac14m2?sortBy=Last%20Active&sortDirection=desc) | Scriptworker | <no value> | — | — | — |
@@ -820,4 +820,4 @@ _Configured capacity is the pool's autoscaling range in concurrent task slots. T
 | [**proj-fuzzing/linux-pool64**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/linux-pool64?sortBy=Last%20Active&sortDirection=desc) |  | Version not determined; task was not claimed | 0 | 0 | 1 |
 | [**proj-fuzzing/orion-gha-publish**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/orion-gha-publish?sortBy=Last%20Active&sortDirection=desc) |  | Version not determined; task was not claimed | — | — | — |
 | [**proj-fuzzing/windows-pool79**](https://firefox-ci-tc.services.mozilla.com/provisioners/proj-fuzzing/worker-types/windows-pool79?sortBy=Last%20Active&sortDirection=desc) |  | Version not determined; task was not claimed | 0 | 0 | 1 |
-| [**releng-hardware/gecko-t-linux-netperf-2404**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/gecko-t-linux-netperf-2404?sortBy=Last%20Active&sortDirection=desc) |  | Version not determined; task was not claimed | — | — | — |
+| [**releng-hardware/win11-64-24h2-hw-perf-debug**](https://firefox-ci-tc.services.mozilla.com/provisioners/releng-hardware/worker-types/win11-64-24h2-hw-perf-debug?sortBy=Last%20Active&sortDirection=desc) |  | Version not determined; task was not claimed | — | — | — |
