@@ -1,0 +1,195 @@
+{
+  "bindings": [
+    {
+      "exchange": "exchange/taskcluster-github/v1/pull-request",
+      "routingKeyPattern": "primary.mozilla-conduit.reviewer-selector.edited"
+    },
+    {
+      "exchange": "exchange/taskcluster-github/v1/pull-request",
+      "routingKeyPattern": "primary.mozilla-conduit.reviewer-selector.opened"
+    },
+    {
+      "exchange": "exchange/taskcluster-github/v1/pull-request",
+      "routingKeyPattern": "primary.mozilla-conduit.reviewer-selector.ready_for_review"
+    },
+    {
+      "exchange": "exchange/taskcluster-github/v1/pull-request",
+      "routingKeyPattern": "primary.mozilla-conduit.reviewer-selector.reopened"
+    },
+    {
+      "exchange": "exchange/taskcluster-github/v1/pull-request",
+      "routingKeyPattern": "primary.mozilla-conduit.reviewer-selector.synchronize"
+    }
+  ],
+  "hookGroupId": "project-engwf",
+  "hookId": "reviewer-assignment-staging-reviewer-selector",
+  "metadata": {
+    "description": "*DO NOT EDIT* - This resource is configured automatically by [ci-admin](https://github.com/mozilla-releng/fxci-config).\n\nAutomatically assign reviewers to PRs",
+    "emailOnError": true,
+    "name": "Reviewer assignment hook (staging-reviewer-selector)",
+    "owner": "conduit-team@mozilla.com"
+  },
+  "schedule": [],
+  "task": {
+    "tags": {},
+    "extra": {},
+    "routes": [
+      "index.project.engwf.staging.reviewer-assignment.latest",
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.staging.reviewer-assignment.phabricator.${payload.callsign}.latest",
+        "then": "index.project.engwf.staging.reviewer-assignment.${payload.organization}.${payload.repository}.latest"
+      },
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.staging.reviewer-assignment.phabricator.${payload.callsign}.revision.D${payload.revision_id}",
+        "then": "index.project.engwf.staging.reviewer-assignment.${payload.organization}.${payload.repository}.pull-request.${payload.body.number}"
+      },
+      {
+        "$if": "payload[\"organization\"]",
+        "else": "index.project.engwf.staging.reviewer-assignment.phabricator.${payload.callsign}.diff.${payload.diff_id}",
+        "then": "index.project.engwf.staging.reviewer-assignment.${payload.organization}.${payload.repository}.commit.${payload.body.pull_request.head.sha}"
+      }
+    ],
+    "scopes": [
+      "secrets:get:project/engwf/reviewer-assignment/runtime-staging",
+      "index:insert-task:project.engwf.staging.reviewer-assignment.*"
+    ],
+    "created": {
+      "$fromNow": "0 seconds"
+    },
+    "expires": {
+      "$fromNow": "1 month"
+    },
+    "payload": {
+      "env": {
+        "PR_URL": {
+          "$if": "payload[\"body\"]",
+          "else": "",
+          "then": {
+            "$eval": "payload.body.pull_request.html_url"
+          }
+        },
+        "TC_SECRET_ID": "project/engwf/reviewer-assignment/runtime-staging",
+        "SENTRY_ENVIRONMENT": "staging",
+        "PHABRICATOR_REVISION_PHID": {
+          "$if": "payload[\"revision_phid\"]",
+          "else": "",
+          "then": {
+            "$eval": "payload.revision_phid"
+          }
+        }
+      },
+      "image": {
+        "path": "public/image.tar.zst",
+        "type": "indexed-image",
+        "namespace": "mozilla.v2.reviewer-selector.branch.main.latest.docker-image.reviewer-selector"
+      },
+      "features": {
+        "taskclusterProxy": true
+      },
+      "maxRunTime": 600,
+      "capabilities": {}
+    },
+    "retries": 3,
+    "deadline": {
+      "$fromNow": "2 hours"
+    },
+    "metadata": {
+      "name": "Reviewer assignment (staging)",
+      "owner": "conduit-team@mozilla.com",
+      "source": "https://github.com/mozilla-conduit/reviewer-selector",
+      "description": "Assign reviewers for PRs in the mozilla-firefox staging repos (infra-testing)"
+    },
+    "priority": "lowest",
+    "workerType": "bot",
+    "schedulerId": "engwf",
+    "provisionerId": "reviewer-assignment"
+  },
+  "triggerSchema": {
+    "type": "object",
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "body",
+          "organization",
+          "repository"
+        ],
+        "properties": {
+          "body": {
+            "type": "object",
+            "required": [
+              "number",
+              "pull_request"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer"
+              },
+              "pull_request": {
+                "type": "object",
+                "required": [
+                  "head",
+                  "html_url"
+                ],
+                "properties": {
+                  "head": {
+                    "type": "object",
+                    "required": [
+                      "sha"
+                    ],
+                    "properties": {
+                      "sha": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true
+                  },
+                  "html_url": {
+                    "type": "string"
+                  }
+                },
+                "description": "Pull request metadata",
+                "additionalProperties": true
+              }
+            },
+            "description": "The raw body of github event (for version 1)\n",
+            "additionalProperties": true
+          },
+          "repository": {
+            "type": "string"
+          },
+          "organization": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      {
+        "type": "object",
+        "required": [
+          "callsign",
+          "diff_id",
+          "revision_id",
+          "revision_phid"
+        ],
+        "properties": {
+          "diff_id": {
+            "type": "integer"
+          },
+          "callsign": {
+            "type": "string"
+          },
+          "revision_id": {
+            "type": "integer"
+          },
+          "revision_phid": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    ]
+  }
+}
